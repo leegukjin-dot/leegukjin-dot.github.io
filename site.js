@@ -2,7 +2,7 @@
 const OWNER = "leegukjin-dot";
 const REPO = "leegukjin-dot.github.io";
 
-const NAV = [["index.html", "소개"], ["cv.html", "이력"], ["writing.html", "글"], ["projects.html", "프로젝트"]];
+const NAV = [["index.html", "소개"], ["cv.html", "이력"], ["writing.html", "글"], ["projects.html", "프로젝트"], ["en.html", "EN"]];
 
 function header() {
   const here = location.pathname.split("/").pop() || "index.html";
