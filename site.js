@@ -2,12 +2,16 @@
 const OWNER = "leegukjin-dot";
 const REPO = "leegukjin-dot.github.io";
 
-const NAV = [["index.html", "소개"], ["cv.html", "이력"], ["writing.html", "글"], ["projects.html", "프로젝트"], ["en.html", "EN"]];
+const NAV = [["index.html", "소개"], ["cv.html", "이력"], ["post.html?p=return-to-farm-17-years", "귀농귀촌 열일곱 해"], ["writing.html", "글"], ["projects.html", "프로젝트"], ["en.html", "EN"]];
 
 function header() {
-  const here = location.pathname.split("/").pop() || "index.html";
-  const links = NAV.map(([href, label]) =>
-    `<a href="${href}"${href === here || (here === "post.html" && href === "writing.html") ? ' class="on"' : ""}>${label}</a>`).join("");
+  const page = location.pathname.split("/").pop() || "index.html";
+  const here = page + location.search;
+  const onPost = page === "post.html";
+  const links = NAV.map(([href, label]) => {
+    const on = href === here || href === page || (onPost && href === "writing.html" && !NAV.some(([h]) => h === here));
+    return `<a href="${href}"${on ? ' class="on"' : ""}>${label}</a>`;
+  }).join("");
   document.body.insertAdjacentHTML("afterbegin",
     `<header><a class="name" href="index.html">이국진</a><nav>${links}</nav></header>`);
   document.body.insertAdjacentHTML("beforeend",
