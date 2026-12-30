@@ -13,7 +13,7 @@ function header() {
     return `<a href="${href}"${on ? ' class="on"' : ""}>${label}</a>`;
   }).join("");
   document.body.insertAdjacentHTML("afterbegin",
-    `<header><a class="name" href="index.html">이국진</a><nav>${links}</nav></header>`);
+    `<header class="band"><div class="band-in"><a class="name" href="index.html">이국진<small>李國珍</small></a><nav>${links}</nav></div></header>`);
   document.body.insertAdjacentHTML("beforeend",
     `<footer>© 이국진 · <a href="https://yggtree.com">세계수</a> · <a href="https://brunch.co.kr/@gukjinlee">브런치</a></footer>`);
 }
@@ -69,9 +69,9 @@ async function listPosts() {
 function postItem(p) {
   const href = p.link || `post.html?p=${encodeURIComponent(p.slug)}`;
   const ext = p.link ? ' target="_blank" rel="noopener"' : "";
-  const where = p.link ? ' <span class="where">세계수 칼럼</span>' : "";
-  return `<li><a href="${href}"${ext}><strong>${p.title}</strong></a>${where}
-    <div class="meta">${p.date || ""}</div>${p.summary ? `<p>${p.summary}</p>` : ""}</li>`;
+  const where = p.link ? '<span class="where">세계수 칼럼</span>' : "";
+  return `<li><span class="meta">${p.date || ""}</span><div class="body"><a href="${href}"${ext}>${p.title}</a>${where}
+    ${p.summary ? `<p>${p.summary}</p>` : ""}</div></li>`;
 }
 
 async function renderPostList(el, limit) {
@@ -86,6 +86,7 @@ async function renderPost(el) {
   try {
     const { meta, body } = frontMatter(await getText(`posts/${slug}.md`));
     document.title = `${meta.title} — 이국진`;
+    el.classList.add("post");
     el.innerHTML = `<h1>${meta.title}</h1><div class="meta">${meta.date || ""}</div>` + marked.parse(body);
   } catch (e) {
     el.innerHTML = "<p>글을 찾지 못했어요.</p>";
