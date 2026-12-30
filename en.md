@@ -44,7 +44,7 @@ In 2009 I moved to Sangju, a farming city in North Gyeongsang Province. Since th
 - *The Making of Yggtree* (working title) — a book on building an AI story engine as a non-developer, serialized in Korean on [Brunch](https://brunch.co.kr/@gukjinlee)
 - A book on small-scale meat processing (in progress)
 - Web novels serialized on Munpia (Korean)
-- YouTube: 밥상의 말단 (farm news and policy) and [Yggtree](https://www.youtube.com/@yggtree_kr)
+- YouTube: [밥상의 말단](https://www.youtube.com/@bsmd0) (farm news and policy) and [Yggtree](https://www.youtube.com/@yggtree_kr)
 
 ## Languages
 
